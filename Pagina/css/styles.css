@@ -1,0 +1,105 @@
+/* ====== CAMBIA AQUÍ LOS COLORES Y FUENTES PARA IGUALAR TU FIGMA ====== */
+:root {
+  --color-fondo: #faf7f2;
+  --color-texto: #2b2118;
+  --color-principal: #8a5a2b;
+  --color-principal-oscuro: #6b4420;
+  --color-navbar: #2b2118;
+  --color-navbar-texto: #ffffff;
+  --fuente: "Poppins", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--fuente); background: var(--color-fondo); color: var(--color-texto); line-height: 1.6; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--color-navbar);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 6%;
+}
+.logo { color: var(--color-navbar-texto); font-weight: 700; font-size: 1.2rem; text-decoration: none; letter-spacing: .5px; }
+.logo span { color: #d9a566; }
+.menu { display: flex; gap: 28px; list-style: none; }
+.menu a { color: var(--color-navbar-texto); text-decoration: none; font-size: .95rem; transition: color .2s; }
+.menu a:hover { color: #d9a566; }
+.menu .cta { background: var(--color-principal); padding: 8px 18px; border-radius: 6px; }
+.menu .cta:hover { background: var(--color-principal-oscuro); color: #fff; }
+.hamburguesa { display: none; background: none; border: 0; color: #fff; font-size: 1.8rem; cursor: pointer; }
+
+/* ===== INTRODUCCIÓN (TODO CENTRADO) ===== */
+.intro {
+  min-height: 85vh;
+  display: grid;
+  grid-template-columns: 1fr;      /* una sola columna */
+  justify-items: center;           /* centra el bloque */
+  align-items: center;             /* centra vertical */
+  text-align: center;              /* centra el texto */
+  gap: 48px;
+  padding: 60px 6%;
+}
+.intro .etiqueta { color: var(--color-principal); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: .85rem; }
+.intro h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.15; margin: 12px auto 20px; max-width: 800px; }
+.intro p { font-size: 1.05rem; max-width: 620px; margin: 0 auto 28px; }
+.botones { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.btn { display: inline-block; padding: 12px 26px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: .2s; }
+.btn-principal { background: var(--color-principal); color: #fff; }
+.btn-principal:hover { background: var(--color-principal-oscuro); }
+.btn-borde { border: 2px solid var(--color-principal); color: var(--color-principal); }
+.btn-borde:hover { background: var(--color-principal); color: #fff; }
+
+/* Imagen (opcional): reemplaza imagenes/hero.jpg por tu foto */
+.intro-img {
+  width: 100%; aspect-ratio: 4/3; border-radius: 14px;
+  background: #d9c7ad url("../imagenes/hero.jpg") center/cover no-repeat;
+  display: flex; align-items: center; justify-content: center;
+  color: #6b4420; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,.15);
+}
+
+footer { text-align: center; padding: 24px; font-size: .85rem; background: var(--color-navbar); color: #cbbfae; }
+/* ===== DATOS (cuadrícula con cruz gris) ===== */
+.datos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;                          /* grosor de las líneas grises */
+  background: #d9d9d9;                /* color de las líneas */
+  max-width: 900px;
+  margin: 40px auto;
+}
+.dato {
+  background: var(--color-fondo);
+  padding: 50px 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.dato h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.dato p {
+  font-size: 1rem;
+  text-transform: uppercase;
+  max-width: 260px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 800px) {
+  .datos { grid-template-columns: 1fr; margin: 40px 6%; }
+  .hamburguesa { display: block; }
+  .menu {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; background: var(--color-navbar);
+    max-height: 0; overflow: hidden; transition: max-height .3s;
+  }
+  .menu.abierto { max-height: 400px; }
+  .menu li { padding: 14px 6%; border-top: 1px solid rgba(255,255,255,.1); }
+  .menu .cta { display: inline-block; }
+  .intro { min-height: auto; }
+}
